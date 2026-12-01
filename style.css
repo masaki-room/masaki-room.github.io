@@ -734,3 +734,16 @@ body{position:relative}
 .pz img{max-width:100%;max-height:92svh;object-fit:contain;border:1px solid rgba(217,200,245,.4);box-shadow:0 0 80px rgba(167,126,232,.45);transform:scale(.86) translateY(14px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .pz.on img{transform:none}
 .pz-x{position:absolute;top:14px;right:16px;width:44px;height:44px;background:none;border:1px solid rgba(217,200,245,.4);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.hero>.cst{display:none!important}
+.cs2{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cs2 svg{position:absolute;opacity:0;animation:cs2A 26s ease-in-out infinite;animation-delay:var(--d)}
+.cs2 polyline{fill:none;stroke:rgba(217,200,245,.55);stroke-width:.5;stroke-dasharray:1;stroke-dashoffset:1;animation:cstL 26s ease-in-out infinite;animation-delay:var(--d)}
+.cs2 circle{fill:#d9c8f5}
+@keyframes cs2A{0%{opacity:0}15%{opacity:.28}75%{opacity:.28}100%{opacity:0}}
+.opt{position:fixed;z-index:99990;pointer-events:none;font-style:normal;color:#d9c8f5;font-size:18px;text-shadow:0 0 10px #a77ee8;opacity:0;animation:optf 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes optf{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.2)}}
+.ofl{position:fixed;inset:0;z-index:99989;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(217,200,245,.75),transparent 60%);animation:oflA .9s ease-out forwards}
+@keyframes oflA{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.slip.has .r{animation:rpop .9s cubic-bezier(.2,.9,.2,1.2) .35s both}
+@keyframes rpop{0%{opacity:0;transform:scale(2.2);letter-spacing:.6em;filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.cs2 svg{animation:none;opacity:.2}.cs2 polyline{animation:none;stroke-dashoffset:0}.opt,.ofl{display:none}.slip.has .r{animation:none}}
