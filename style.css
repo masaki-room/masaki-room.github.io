@@ -681,3 +681,13 @@ body{position:relative}
 .ptb.in{transform:translateX(0)}
 .ptb.out{transform:translateX(101%);transition:transform .45s cubic-bezier(.7,0,.3,1)}
 .sh-x{margin-top:16px;display:inline-block;font-size:12px;letter-spacing:.15em;padding:8px 16px;border:1px solid var(--line);color:var(--lav);text-decoration:none}
+.rb{position:fixed;top:0;left:0;width:100%;height:2px;z-index:99997;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#7a4fe0,#a77ee8,#d9c8f5);pointer-events:none}
+.cta,.sl-cm{position:relative;overflow:hidden}
+.cta:active,.sl-cm:active{transform:translateY(2px) scale(.97);transition:transform .08s}
+.rip{position:absolute;border-radius:50%;background:rgba(217,200,245,.45);transform:scale(0);animation:ripa .6s ease-out forwards;pointer-events:none}
+@keyframes ripa{to{transform:scale(1);opacity:0}}
+.skl{padding:26px 0;border-bottom:1px solid var(--line,rgba(217,200,245,.18));list-style:none}
+.skl i{display:block;height:14px;margin:0 0 12px;width:62%;background:linear-gradient(90deg,rgba(217,200,245,.07) 25%,rgba(217,200,245,.2) 50%,rgba(217,200,245,.07) 75%);background-size:200% 100%;animation:skla 1.4s linear infinite}
+.skl i:nth-child(2){width:84%}.skl i:nth-child(3){width:48%;margin:0}
+@keyframes skla{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skl i,.rip{animation:none}}
