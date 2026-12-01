@@ -788,3 +788,7 @@ html.ptg main{transition:transform .5s,filter .5s,opacity .5s;filter:blur(5px);o
 .slip.has[data-k="吉"] .r{color:#cbeaf8;text-shadow:0 0 16px #6fb9e0}
 .slip.has[data-k="末吉"] .r{color:#cfcbe0}
 @media(prefers-reduced-motion:reduce){.pt2{display:none}}
+.pt2 .p1{background:linear-gradient(180deg,#5b3fa0,#2d2150 60%,#1c1536)}
+.pt2 .p2{background:linear-gradient(180deg,#2b2048,#1a1330)}
+.pt2 .p3{background:radial-gradient(55% 45% at 50% 50%,rgba(120,84,200,.28),transparent 70%),radial-gradient(1.5px 1.5px at 20% 30%,rgba(217,200,245,.8),transparent),radial-gradient(1px 1px at 70% 20%,rgba(217,200,245,.7),transparent),radial-gradient(1.5px 1.5px at 82% 72%,rgba(217,200,245,.7),transparent),radial-gradient(1px 1px at 30% 80%,rgba(217,200,245,.6),transparent),#0d0918}
+.pt2 .lab b{text-shadow:0 0 24px rgba(167,126,232,.8)}
