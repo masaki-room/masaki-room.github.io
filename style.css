@@ -721,3 +721,8 @@ body{position:relative}
 .eq i:nth-child(2){animation-duration:.72s}.eq i:nth-child(3){animation-duration:1.15s}.eq i:nth-child(4){animation-duration:.85s}.eq i:nth-child(5){animation-duration:.95s}
 @keyframes eqa{to{height:100%}}
 @media(prefers-reduced-motion:reduce){.cst,.cst polyline,.bigmq div,.lb,.eq i,.card::after,.panel::after,.slip.fl{animation:none}.cst{opacity:.6}.cst polyline{stroke-dashoffset:0}}
+.ptb,.ptb.cover,.ptb.in,.ptb.out{transform:none;background:url(img/butterfly.webp) 50% 50%/84px no-repeat,radial-gradient(60% 50% at 50% 50%,rgba(167,126,232,.55),transparent 70%),linear-gradient(104deg,#15101f 0,#2f2a3a 38%,#a77ee8 82%,#d9c8f5 100%);clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%)}
+.ptb.cover{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%);transition:clip-path .42s cubic-bezier(.75,0,.25,1)}
+.ptb.in{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%);transition:none}
+.ptb.out{clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%);transition:clip-path .62s cubic-bezier(.75,0,.25,1) .12s}
+@media(prefers-reduced-motion:reduce){.ptb.cover,.ptb.out{transition-duration:.01s}}
