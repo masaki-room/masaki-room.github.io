@@ -676,3 +676,8 @@ body{position:relative}
 .obox.shake{animation:oshake .75s ease-in-out}
 @keyframes oshake{0%,100%{transform:rotate(0)}12%{transform:rotate(-9deg) translateY(-6px)}28%{transform:rotate(8deg)}44%{transform:rotate(-7deg) translateY(-4px)}60%{transform:rotate(6deg)}78%{transform:rotate(-3deg)}}
 .slip{min-height:200px}
+.ptb{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99998;pointer-events:none;background:linear-gradient(100deg,#2f2a3a 0,#a77ee8 55%,#d9c8f5 100%);transform:translateX(-101%)}
+.ptb.cover{transform:translateX(0);transition:transform .38s cubic-bezier(.7,0,.3,1);pointer-events:auto}
+.ptb.in{transform:translateX(0)}
+.ptb.out{transform:translateX(101%);transition:transform .45s cubic-bezier(.7,0,.3,1)}
+.sh-x{margin-top:16px;display:inline-block;font-size:12px;letter-spacing:.15em;padding:8px 16px;border:1px solid var(--line);color:var(--lav);text-decoration:none}
