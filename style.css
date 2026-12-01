@@ -726,3 +726,11 @@ body{position:relative}
 .ptb.in{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%);transition:none}
 .ptb.out{clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%);transition:clip-path .62s cubic-bezier(.75,0,.25,1) .12s}
 @media(prefers-reduced-motion:reduce){.ptb.cover,.ptb.out{transition-duration:.01s}}
+.pcard{cursor:zoom-in}
+.pcard .lb{position:static;top:auto;left:auto;width:auto;height:auto;background:none;filter:none;transform:none;animation:none;opacity:1}
+.pz-h{position:absolute;right:22px;bottom:22px;font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:#fff;background:rgba(21,16,31,.75);padding:5px 9px;border:1px solid var(--line);pointer-events:none}
+.pz{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(13,10,22,.93);opacity:0;transition:opacity .3s;cursor:zoom-out;padding:16px}
+.pz.on{opacity:1}
+.pz img{max-width:100%;max-height:92svh;object-fit:contain;border:1px solid rgba(217,200,245,.4);box-shadow:0 0 80px rgba(167,126,232,.45);transform:scale(.86) translateY(14px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pz.on img{transform:none}
+.pz-x{position:absolute;top:14px;right:16px;width:44px;height:44px;background:none;border:1px solid rgba(217,200,245,.4);color:#fff;font-size:26px;line-height:1;cursor:pointer}
