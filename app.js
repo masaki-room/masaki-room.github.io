@@ -218,7 +218,7 @@ if($("#draw")){
   const show=f=>{$("#slip").innerHTML=`<div class="r">${f.r}</div><div class="m">${esc(f.m).replace(/\n/g,"<br>")}</div><div class="lk">${esc(f.l)}</div>`};
   const lock=()=>{$("#draw").textContent="今日はもう引きました";$("#draw").disabled=true;$("#draw").style.opacity=.5};
   const s=ls.get("mk_omi",null);if(s&&s.d===today()){show(s.f);lock()}
-  $("#draw").onclick=()=>{const s=ls.get("mk_omi",null);if(s&&s.d===today())return;const f=pick();ls.set("mk_omi",{d:today(),f});show(f);lock();stampDay(true)};
+  $("#draw").onclick=()=>{const s=ls.get("mk_omi",null);if(s&&s.d===today())return;const f=pick();ls.set("mk_omi",{d:today(),f});lock();const ob=$("#obox");if(ob)ob.classList.add("shake");setTimeout(()=>{if(ob)ob.classList.remove("shake");show(f);stampDay(true)},750)};
   $("#stampBtn").onclick=()=>stampDay(false);
   renderStamps();
 }
