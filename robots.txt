@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /update.html
+
+Sitemap: https://masaki-room.github.io/sitemap.xml
