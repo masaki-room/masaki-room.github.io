@@ -7,7 +7,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function call(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function PW(){try{return localStorage.getItem("mk_pw")||""}catch(e){return ""}}
 function okUrl(u){return /^https?:\/\/\S+$/i.test(u)||/^[\w-]+\.html$/i.test(u)}
-var DEF_LINKS=[["X","@masaki_0624513","https://x.com/masaki_0624513"],["YouTube","チャンネル","https://www.youtube.com/channel/UCgAyIApoO42E0QedKv5QtaA"],["Mirrativ","配信ページ","https://www.mirrativ.com/user/158657695"],["歌える曲リスト","歌える曲の一覧・リクエスト","songs.html"]];
+var DEF_LINKS=[["X","@masaki_0624513","https://x.com/masaki_0624513"],["YouTube","チャンネル","https://www.youtube.com/channel/UCgAyIApoO42E0QedKv5QtaA"],["Mirrativ","配信ページ","https://www.mirrativ.com/user/158657695"],["SONGS","歌える曲の一覧・リクエスト","songs.html"]];
 var DEF_SITE={cta:"配信を見にいく",watch:"https://www.mirrativ.com/user/158657695",season:"winter"};
 var DEF_FORT=[
 {r:"大吉",m:"今夜は想いがまっすぐ届く日。\n気になることに踏み出して。",l:"ラッキー：紫の光"},
