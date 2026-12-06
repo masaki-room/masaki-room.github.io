@@ -25,7 +25,7 @@ const SITE = {
     ["X", "@masaki_0624513", "https://x.com/masaki_0624513"],
     ["YouTube", "チャンネル", "https://www.youtube.com/channel/UCgAyIApoO42E0QedKv5QtaA"],
     ["Mirrativ", "配信ページ", "https://www.mirrativ.com/user/158657695"],
-    ["歌える曲リスト", "歌える曲の一覧・リクエスト", "songs.html"]
+    ["SONGS", "歌える曲の一覧・リクエスト", "songs.html"]
   ],
   profile: [
     ["名前・読み方", "真咲（まさき）"],
