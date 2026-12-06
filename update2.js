@@ -5,7 +5,7 @@ var FEED="https://utaeru-api.manabit.workers.dev/api/hp/masaki-hp/songs",UT="htt
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function call(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function PW(){try{return sessionStorage.getItem("mk_pw")||""}catch(e){return ""}}
+function PW(){try{return localStorage.getItem("mk_pw")||""}catch(e){return ""}}
 function okUrl(u){return /^https?:\/\/\S+$/i.test(u)||/^[\w-]+\.html$/i.test(u)}
 var DEF_LINKS=[["X","@masaki_0624513","https://x.com/masaki_0624513"],["YouTube","チャンネル","https://www.youtube.com/channel/UCgAyIApoO42E0QedKv5QtaA"],["Mirrativ","配信ページ","https://www.mirrativ.com/user/158657695"],["歌える曲リスト","歌える曲の一覧・リクエスト","songs.html"]];
 var DEF_SITE={cta:"配信を見にいく",watch:"https://www.mirrativ.com/user/158657695",season:"winter"};
@@ -56,7 +56,7 @@ function pad(n){return String(n).padStart(2,"0")}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var SB="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
 function call(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function PW(){try{return sessionStorage.getItem("mk_pw")||""}catch(e){return ""}}
+function PW(){try{return localStorage.getItem("mk_pw")||""}catch(e){return ""}}
 window.__loadMsgs=function(){var el=$("#msgList");if(!el)return;el.innerHTML='<p class="hint">読み込み中…</p>';call("masaki_msg_list",{p:PW()}).then(function(l){
 el.innerHTML=l.length?l.map(function(r){var d=new Date(r.at);return '<div class="item req"><button class="x" data-md="'+r.id+'" type="button">削除</button><b>メッセージ</b><br>'+esc(r.name||"（匿名）")+'<br><span class="hint">'+esc(r.msg)+'</span><br><span class="hint">'+(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'</span></div>'}).join(""):'<p class="hint">まだメッセージは届いていません。</p>'}).catch(function(){el.innerHTML='<p class="hint">読み込めませんでした。</p>'})};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-md]");if(!b)return;if(!confirm("このメッセージを消しますか？"))return;call("masaki_msg_del",{p:PW(),i:+b.dataset.md}).then(window.__loadMsgs)});
