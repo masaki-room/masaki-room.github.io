@@ -108,7 +108,7 @@ var SB="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",KEY="sb_publishab
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function call(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-var PW="";try{PW=sessionStorage.getItem("mk_pw")||""}catch(e){}
+var PW="";try{PW=localStorage.getItem("mk_pw")||""}catch(e){}
 var D={news:[],schedule:[],schedule_note:"",profile:[],photo:""};
 var DEF_PROFILE=[["名前・読み方","真咲（まさき）"],["誕生日","9/12"],["性格","クール、低音女子"],["趣味・特技","歌（カラオケ）、ダンス、イラスト"],["活動内容","歌枠（メイン）、ゲーム配信"],["イメージカラー","紫"],["ファンネーム","まさリス"],["好きなもの","寿司、唐揚げ、チャーハン"],["推し歌い手","いれいす 様"],["一言メッセージ","真咲として新たにスタートした私を、応援しにきてくれると助かります！"]];
 var DEF_NEWS=[["2026.11.25","INFO","公式サイトを公開しました。"],["2026.11.25","INFO","歌える曲リストとリクエスト機能を追加しました。"]];
@@ -118,12 +118,12 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b){var g=b.dataset.go;show(g);if(g==="req")loadReq()}});
 
-function login(p){return call("masaki_chk",{p:p}).then(function(ok){if(!ok)throw new Error("ng");PW=p;try{sessionStorage.setItem("mk_pw",p)}catch(e){}return call("masaki_public")}).then(function(j){
+function login(p){return call("masaki_chk",{p:p}).then(function(ok){if(!ok)throw new Error("ng");PW=p;try{localStorage.setItem("mk_pw",p)}catch(e){}return call("masaki_public")}).then(function(j){
   D.news=Array.isArray(j.news)?j.news:DEF_NEWS;D.schedule=Array.isArray(j.schedule)?j.schedule:[];D.schedule_note=j.schedule_note||"";D.profile=(Array.isArray(j.profile)&&j.profile.length)?j.profile:DEF_PROFILE;D.photo=j.photo||"";
   drawNews();drawSched();drawProf();show("home")})}
 $("#loginBtn").onclick=function(){var p=$("#pw").value;if(!p)return;msg("#loginMsg","確認中…",true);login(p).catch(function(){msg("#loginMsg","合言葉が違うか、つながりませんでした。",false)})};
 $("#pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("#loginBtn").click()});
-$("#logout").onclick=function(){PW="";try{sessionStorage.removeItem("mk_pw")}catch(e){}$("#pw").value="";show("login")};
+$("#logout").onclick=function(){PW="";try{localStorage.removeItem("mk_pw")}catch(e){}$("#pw").value="";show("login")};
 if(PW)login(PW).catch(function(){show("login")});
 
 /* news */
